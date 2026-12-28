@@ -24,13 +24,11 @@ LEAKY = ["cases_total", "cases_mean_annual", "rate_per_1000", "city_median_rate"
          "category_vs_national_median"]
 
 
-def dedupe_unit(unit: str) -> str:
+def def dedupe_unit(unit: str) -> str:
     """'3000:2311+2312+2312' -> '3000:2311+2312'. Used only to DETECT repeated sub-area codes."""
     city, _, parts = unit.partition(":")
-    seen: list[str] = []
-    for p in parts.split("+"):
-        if p not in seen:
-            seen.append(p)
+    # Preserve insertion order without repeated list scans.
+    seen = dict.fromkeys(parts.split("+"))
     return f"{city}:{'+'.join(seen)}"
 
 
